@@ -101,6 +101,7 @@ cp /home/hadoop/s3_streaming_etl.py /home/hadoop/shipfiles/
 /usr/lib/flink/bin/flink run-application -t yarn-application \
     -Dyarn.application.name=pyflink-s3-etl \
     -Dyarn.ship-files=/home/hadoop/shipfiles \
+    -Dpipeline.operator-chaining=false \
     -Dpython.requirements= \
     -pyarch shipfiles/venv.zip \
     -pyclientexec venv.zip/venv/bin/python3 \
@@ -137,6 +138,7 @@ aws s3 ls s3://pcd-ue1-01/flink-checkpoints/ --recursive | grep _metadata
 /usr/lib/flink/bin/flink run-application -t yarn-application \
     -Dyarn.application.name=pyflink-s3-etl-restored \
     -Dyarn.ship-files=/home/hadoop/shipfiles \
+    -Dpipeline.operator-chaining=false \
     -Dpython.requirements= \
     -pyarch shipfiles/venv.zip \
     -pyclientexec venv.zip/venv/bin/python3 \
@@ -287,6 +289,7 @@ aws s3 cp s3://pcd-ue1-01/flink-rt-target/2026-02-25--11/events-xxx.json - | hea
 5. **并行度** — 建议根据数据量调整，默认 parallelism=2
 6. **yarn-application 模式必须用 `-pym`** — 不要用 `-py`，因为 PythonDriver 会在 `python-archives/` 目录下解析路径导致 FileNotFoundException
 7. **python.requirements 必须覆盖** — EMR 默认配置了 `/etc/flink/conf/pyreq.txt`，在 yarn-application 容器中不存在，需要用 `-Dpython.requirements=` 清空
+8. **Operator Chaining 默认禁用** — 提交脚本中通过 `-Dpipeline.operator-chaining=false` 禁用，便于在 Flink Web UI 中观察每个算子的指标。如需启用以提升性能，移除该参数或改为 `true`
 
 ## EMR 集群信息
 

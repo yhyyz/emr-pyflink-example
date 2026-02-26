@@ -148,6 +148,7 @@ submit_application() {
             -Djobmanager.memory.process.size=${JM_MEM} \\
             -Dtaskmanager.memory.process.size=${TM_MEM} \\
             -Dyarn.ship-files=${SHIPFILES_DIR} \\
+            -Dpipeline.operator-chaining=false \\
             -Dpython.requirements= \\
             -pyarch shipfiles/venv.zip \\
             -pyclientexec venv.zip/venv/bin/python3 \\
@@ -197,6 +198,7 @@ restore_application() {
             -Djobmanager.memory.process.size=${JM_MEM} \\
             -Dtaskmanager.memory.process.size=${TM_MEM} \\
             -Dyarn.ship-files=${SHIPFILES_DIR} \\
+            -Dpipeline.operator-chaining=false \\
             -Dpython.requirements= \\
             -pyarch shipfiles/venv.zip \\
             -pyclientexec venv.zip/venv/bin/python3 \\
